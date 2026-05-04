@@ -1,109 +1,153 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - WMS</title>
+    <title>Login | Waste Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
-    <style>
-        .password-wrapper {
-            position: relative;
-        }
-        .password-wrapper input {
-            padding-right: 42px;
-        }
-        .eye-btn {
-            position: absolute;
-            right: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 0;
-            color: #777;
-        }
-        .eye-btn:hover {
-            color: #2e7d32;
-        }
-    </style>
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
 
-<div class="auth-container">
-    <div class="auth-card">
-
-        <div class="auth-header">
-            <h2>Smart Waste Management</h2>
-            <p>Login to your account</p>
-        </div>
-
-        <% if (request.getAttribute("success") != null) { %>
-            <div class="alert alert-success">
-                <%= request.getAttribute("success") %>
-            </div>
-        <% } %>
-
-        <% if (request.getAttribute("error") != null) { %>
-            <div class="alert alert-error">
-                <%= request.getAttribute("error") %>
-            </div>
-        <% } %>
-
-        <form action="${pageContext.request.contextPath}/login" method="post">
-
-            <div class="form-group">
-                <label for="email">Email Address</label>
-                <input type="email" id="email" name="email"
-                       placeholder="Enter your email"
-                       required />
+<div class="auth-page">
+    <!-- LEFT BRANDING -->
+    <div class="auth-branding">
+        <div class="branding-content">
+            <div class="branding-logo">
+                <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS Logo">
+                <span>Waste<em>MS</em></span>
             </div>
 
-            <div class="form-group">
-                <label for="password">Password</label>
-                <div class="password-wrapper">
-                    <input type="password" id="password" name="password"
-                           placeholder="Enter your password"
-                           required />
-                    <button type="button" class="eye-btn" onclick="togglePassword('password', this)">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                             viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                            <circle cx="12" cy="12" r="3"/>
-                        </svg>
-                    </button>
+            <div class="branding-illustration">
+                <img src="${pageContext.request.contextPath}/images/wms_reference_img.png" alt="WMS Illustration">
+            </div>
+
+            <div class="branding-text">
+                <h2>Clean Cities,<br><span>Smarter Solutions</span></h2>
+                <p>Report waste issues in your community and track resolutions in real-time. Together we build a cleaner, greener Kathmandu.</p>
+            </div>
+
+            <div class="branding-grid">
+                <div class="grid-item">
+                    <div class="grid-item-icon">
+                        <i data-lucide="shield-check" style="width:18px;height:18px;"></i>
+                    </div>
+                    <div>
+                        <h4>Secure Access</h4>
+                        <p>Enterprise-grade security for your account.</p>
+                    </div>
+                </div>
+                <div class="grid-item">
+                    <div class="grid-item-icon">
+                        <i data-lucide="zap" style="width:18px;height:18px;"></i>
+                    </div>
+                    <div>
+                        <h4>Real-time Updates</h4>
+                        <p>Track complaint status live.</p>
+                    </div>
+                </div>
+                <div class="grid-item">
+                    <div class="grid-item-icon">
+                        <i data-lucide="map-pin" style="width:18px;height:18px;"></i>
+                    </div>
+                    <div>
+                        <h4>Location Tracking</h4>
+                        <p>Pinpoint issues on the map.</p>
+                    </div>
+                </div>
+                <div class="grid-item">
+                    <div class="grid-item-icon">
+                        <i data-lucide="bar-chart-2" style="width:18px;height:18px;"></i>
+                    </div>
+                    <div>
+                        <h4>Analytics</h4>
+                        <p>Insights on waste patterns.</p>
+                    </div>
                 </div>
             </div>
+        </div>
+    </div>
 
-            <button type="submit" class="btn-primary">Login</button>
-
-        </form>
-
-        <div class="auth-footer">
-            <p>Don't have an account? <a href="${pageContext.request.contextPath}/register">Register here</a></p>
+    <!-- RIGHT FORM -->
+    <div class="auth-form-side">
+        <div class="auth-notice">
+            Don't have an account? <a href="${pageContext.request.contextPath}/register">Join us today</a>
         </div>
 
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="logo-wrapper">
+                        <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS" style="height:32px;">
+                    </div>
+                    <h2>Welcome back</h2>
+                    <p>Sign in to manage your complaints</p>
+                </div>
+
+                <% if (request.getAttribute("success") != null) { %>
+                    <div class="alert alert-success">
+                        <i data-lucide="check-circle" style="width:16px;height:16px;flex-shrink:0;"></i>
+                        <%= request.getAttribute("success") %>
+                    </div>
+                <% } %>
+
+                <% if (request.getAttribute("error") != null) { %>
+                    <div class="alert alert-error">
+                        <i data-lucide="alert-circle" style="width:16px;height:16px;flex-shrink:0;"></i>
+                        <%= request.getAttribute("error") %>
+                    </div>
+                <% } %>
+
+                <form action="${pageContext.request.contextPath}/login" method="post">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email"
+                               class="form-control"
+                               placeholder="name@example.com"
+                               required autocomplete="email" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" name="password"
+                                   class="form-control"
+                                   placeholder="Enter your password"
+                                   required autocomplete="current-password" />
+                            <button type="button" class="eye-btn" onclick="togglePassword('password', this)">
+                                <i data-lucide="eye" style="width:18px;height:18px;"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="margin-top:8px;">
+                        <i data-lucide="log-in" style="width:16px;height:16px;"></i>
+                        Sign In
+                    </button>
+                </form>
+            </div>
+        </div>
     </div>
 </div>
 
 <script>
+    lucide.createIcons();
     function togglePassword(fieldId, btn) {
-        var input = document.getElementById(fieldId);
-        var svg = btn.querySelector('svg');
+        const input = document.getElementById(fieldId);
+        const icon = btn.querySelector('i');
         if (input.type === "password") {
             input.type = "text";
-            svg.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>' +
-                '<path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>' +
-                '<line x1="1" y1="1" x2="23" y2="23"/>';
+            icon.setAttribute('data-lucide', 'eye-off');
         } else {
             input.type = "password";
-            svg.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>' +
-                '<circle cx="12" cy="12" r="3"/>';
+            icon.setAttribute('data-lucide', 'eye');
         }
+        lucide.createIcons();
     }
 </script>
-
 </body>
 </html>

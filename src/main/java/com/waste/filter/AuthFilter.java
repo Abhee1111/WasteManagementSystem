@@ -25,57 +25,50 @@ public class AuthFilter implements Filter {
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
             throws IOException, ServletException {
 
-        HttpServletRequest httpRequest = (HttpServletRequest) request;
-        HttpServletResponse httpResponse = (HttpServletResponse) response;
+        HttpServletRequest req = (HttpServletRequest) request;
+        HttpServletResponse res = (HttpServletResponse) response;
 
-        String contextPath = httpRequest.getContextPath();
-        String requestURI = httpRequest.getRequestURI();
-        String path = requestURI.substring(contextPath.length());
+        String uri = req.getRequestURI();
+        String contextPath = req.getContextPath();
 
-        // Allow public URLs without session check
-        if (path.equals("/login")
-                || path.equals("/register")
-                || path.startsWith("/css/")
-                || path.startsWith("/images/")
-                || path.startsWith("/js/")) {
+        // ✅ Allow static resources + public pages
+        if (uri.contains("/css/")
+                || uri.contains("/images/")
+                || uri.contains("/js/")
+                || uri.endsWith("/login")
+                || uri.endsWith("/register")) {
+
             chain.doFilter(request, response);
             return;
         }
 
-        // Get session — do NOT create a new one
-        HttpSession session = httpRequest.getSession(false);
+        HttpSession session = req.getSession(false);
+        User user = (session != null) ? (User) session.getAttribute("loggedInUser") : null;
 
-        // Check if user is logged in
-        User loggedInUser = null;
-        if (session != null) {
-            loggedInUser = (User) session.getAttribute("loggedInUser");
-        }
-
-        // Not logged in — send to login
-        if (loggedInUser == null) {
-            httpResponse.sendRedirect(contextPath + "/login");
+        // ❌ Not logged in
+        if (user == null) {
+            res.sendRedirect(contextPath + "/login");
             return;
         }
 
-        String role = loggedInUser.getRole();
+        String role = user.getRole();
 
-        // Normal user trying to access admin pages
-        if (path.startsWith("/admin/") && !"admin".equals(role)) {
-            httpResponse.sendRedirect(contextPath + "/dashboard");
+        // ❌ Normal user accessing admin
+        if (uri.contains("/admin/") && !"admin".equals(role)) {
+            res.sendRedirect(contextPath + "/dashboard");
             return;
         }
 
-        // Already logged in user trying to access login or register
-        if (path.equals("/login") || path.equals("/register")) {
+        // ❌ Logged-in user trying to access login/register
+        if (uri.endsWith("/login") || uri.endsWith("/register")) {
             if ("admin".equals(role)) {
-                httpResponse.sendRedirect(contextPath + "/admin/dashboard");
+                res.sendRedirect(contextPath + "/admin/dashboard");
             } else {
-                httpResponse.sendRedirect(contextPath + "/dashboard");
+                res.sendRedirect(contextPath + "/dashboard");
             }
             return;
         }
 
-        // All good — continue
         chain.doFilter(request, response);
     }
 
