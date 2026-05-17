@@ -14,16 +14,15 @@
 <body>
 
 <div class="auth-page">
-    <!-- LEFT BRANDING -->
     <div class="auth-branding">
         <div class="branding-content">
             <div class="branding-logo">
-                <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS Logo">
-                <span>Waste<em>MS</em></span>
+                <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS Logo" style="height:36px;width:auto;">
+                <span>WMS</span>
             </div>
 
             <div class="branding-illustration">
-                <img src="${pageContext.request.contextPath}/images/wms_reference_img.png" alt="WMS Illustration">
+                <img src="${pageContext.request.contextPath}/images/wms_reference_img.png" alt="Illustration" style="width:100%;max-width:420px;height:240px;object-fit:cover;border:1px solid var(--border-strong);border-radius:var(--radius-lg);">
             </div>
 
             <div class="branding-text">
@@ -33,48 +32,27 @@
 
             <div class="branding-grid">
                 <div class="grid-item">
-                    <div class="grid-item-icon">
-                        <i data-lucide="shield-check" style="width:18px;height:18px;"></i>
-                    </div>
-                    <div>
-                        <h4>Secure Access</h4>
-                        <p>Enterprise-grade security.</p>
-                    </div>
+                    <div class="grid-item-icon"><i data-lucide="shield-check" style="width:18px;height:18px;"></i></div>
+                    <div><h4>Secure Access</h4><p>Enterprise-grade security.</p></div>
                 </div>
                 <div class="grid-item">
-                    <div class="grid-item-icon">
-                        <i data-lucide="zap" style="width:18px;height:18px;"></i>
-                    </div>
-                    <div>
-                        <h4>Real-time Updates</h4>
-                        <p>Track collection live.</p>
-                    </div>
+                    <div class="grid-item-icon"><i data-lucide="zap" style="width:18px;height:18px;"></i></div>
+                    <div><h4>Real-time Updates</h4><p>Track collection live.</p></div>
                 </div>
                 <div class="grid-item">
-                    <div class="grid-item-icon">
-                        <i data-lucide="users" style="width:18px;height:18px;"></i>
-                    </div>
-                    <div>
-                        <h4>Community</h4>
-                        <p>Join thousands of citizens.</p>
-                    </div>
+                    <div class="grid-item-icon"><i data-lucide="users" style="width:18px;height:18px;"></i></div>
+                    <div><h4>Community</h4><p>Join thousands of citizens.</p></div>
                 </div>
                 <div class="grid-item">
-                    <div class="grid-item-icon">
-                        <i data-lucide="leaf" style="width:18px;height:18px;"></i>
-                    </div>
-                    <div>
-                        <h4>Go Green</h4>
-                        <p>Help build a cleaner city.</p>
-                    </div>
+                    <div class="grid-item-icon"><i data-lucide="leaf" style="width:18px;height:18px;"></i></div>
+                    <div><h4>Go Green</h4><p>Help build a cleaner city.</p></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- RIGHT FORM -->
     <div class="auth-form-side">
-        <div class="auth-notice">
+        <div class="auth-notice" style="margin-bottom: 24px; position: static; align-self: flex-end;">
             Already have an account? <a href="${pageContext.request.contextPath}/login">Sign in here</a>
         </div>
 
@@ -82,7 +60,7 @@
             <div class="auth-card">
                 <div class="auth-header">
                     <div class="logo-wrapper">
-                        <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS" style="height:32px;">
+                        <i data-lucide="leaf" style="height:32px;width:32px;color:#0b1120;"></i>
                     </div>
                     <h2>Create your account</h2>
                     <p>Join our mission for a cleaner, greener environment</p>
@@ -98,44 +76,34 @@
                 <form action="${pageContext.request.contextPath}/register" method="POST">
                     <div class="form-group">
                         <label for="fullName">Full Name</label>
-                        <input type="text" id="fullName" name="fullName"
-                               class="form-control" placeholder="John Doe" required />
+                        <input type="text" id="fullName" name="fullName" class="form-control" placeholder="Abhee" required />
                     </div>
-
                     <div class="form-group">
                         <label for="email">Email Address</label>
-                        <input type="email" id="email" name="email"
-                               class="form-control" placeholder="john@example.com" required />
+                        <input type="email" id="email" name="email" class="form-control" placeholder="abhee@example.com" required />
                     </div>
-
                     <div class="form-group">
                         <label for="phone">Phone Number</label>
-                        <input type="text" id="phone" name="phone"
-                               class="form-control" placeholder="98XXXXXXXX" required />
+                        <input type="text" id="phone" name="phone" class="form-control" placeholder="98XXXXXXXX" required />
                     </div>
-
                     <div class="form-group">
                         <label for="password">Password</label>
                         <div class="password-wrapper">
-                            <input type="password" id="password" name="password"
-                                   class="form-control" placeholder="Min. 8 characters" required />
+                            <input type="password" id="password" name="password" class="form-control" required />
                             <button type="button" class="eye-btn" onclick="togglePassword('password', this)">
                                 <i data-lucide="eye" style="width:18px;height:18px;"></i>
                             </button>
                         </div>
                     </div>
-
                     <div class="form-group">
                         <label for="retypePassword">Confirm Password</label>
                         <div class="password-wrapper">
-                            <input type="password" id="retypePassword" name="retypePassword"
-                                   class="form-control" placeholder="Retype password" required />
+                            <input type="password" id="retypePassword" name="retypePassword" class="form-control" required />
                             <button type="button" class="eye-btn" onclick="togglePassword('retypePassword', this)">
                                 <i data-lucide="eye" style="width:18px;height:18px;"></i>
                             </button>
                         </div>
                     </div>
-
                     <button type="submit" class="btn-primary" style="margin-top:10px;">
                         <i data-lucide="user-plus" style="width:16px;height:16px;"></i>
                         Create Account
@@ -151,13 +119,8 @@
     function togglePassword(fieldId, btn) {
         const input = document.getElementById(fieldId);
         const icon = btn.querySelector('i');
-        if (input.type === "password") {
-            input.type = "text";
-            icon.setAttribute('data-lucide', 'eye-off');
-        } else {
-            input.type = "password";
-            icon.setAttribute('data-lucide', 'eye');
-        }
+        if (input.type === "password") { input.type = "text"; icon.setAttribute('data-lucide', 'eye-off'); }
+        else { input.type = "password"; icon.setAttribute('data-lucide', 'eye'); }
         lucide.createIcons();
     }
 </script>

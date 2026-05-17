@@ -6,7 +6,11 @@
     User loggedUser = (User) session.getAttribute("loggedInUser");
     String userName = (loggedUser != null) ? loggedUser.getFullName() : "User";
     String userInitial = (userName != null && !userName.isEmpty()) ? String.valueOf(userName.charAt(0)).toUpperCase() : "U";
-    String currentPage = request.getRequestURI();
+
+    int total      = request.getAttribute("total")      != null ? (int) request.getAttribute("total")      : 0;
+    int pending    = request.getAttribute("pending")    != null ? (int) request.getAttribute("pending")    : 0;
+    int inProgress = request.getAttribute("inProgress") != null ? (int) request.getAttribute("inProgress") : 0;
+    int resolved   = request.getAttribute("resolved")   != null ? (int) request.getAttribute("resolved")   : 0;
 %>
 <!DOCTYPE html>
 <html lang="en">
@@ -23,12 +27,11 @@
 <body>
 <div class="app-layout">
 
-    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <div class="sidebar-logo">
-                <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS">
-                <span class="sidebar-logo-text">Waste<span style="color:var(--primary)">MS</span></span>
+                <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS Logo" style="height:32px;width:auto;flex-shrink:0;">
+                <span class="sidebar-logo-text">WMS</span>
             </div>
             <button class="sidebar-toggle" onclick="toggleSidebar()">
                 <i data-lucide="panel-left-close" style="width:16px;height:16px;" id="toggle-icon"></i>
@@ -60,7 +63,7 @@
         </nav>
         <div class="sidebar-footer">
             <div class="sidebar-user">
-                <div class="user-avatar"><%= userInitial %></div>
+                <div class="user-avatar" style="background:linear-gradient(135deg, var(--info), #2563eb); color:#fff; font-weight:800;"><%= userInitial %></div>
                 <div class="user-info">
                     <div class="user-name"><%= userName %></div>
                     <div class="user-role">Citizen</div>
@@ -69,7 +72,6 @@
         </div>
     </aside>
 
-    <!-- MAIN -->
     <div class="main-content" id="main-content">
         <div class="topbar">
             <div class="topbar-left">
@@ -77,6 +79,10 @@
                 <div class="topbar-subtitle">Welcome back, <%= userName %>!</div>
             </div>
             <div class="topbar-right">
+                <div style="display:flex; align-items:center; gap:8px; margin-right:16px;">
+                    <div class="pulse-indicator"></div>
+                    <span style="font-size:12px; color:var(--primary); font-weight:600;">PORTAL ACTIVE</span>
+                </div>
                 <a href="${pageContext.request.contextPath}/submitComplaint" class="btn-primary" style="width:auto;padding:9px 18px;font-size:13px;">
                     <i data-lucide="plus" style="width:15px;height:15px;"></i>
                     New Complaint
@@ -96,24 +102,24 @@
             <!-- Stats -->
             <div class="stats-grid">
                 <div class="stat-card total">
-                    <div class="stat-icon total"><i data-lucide="inbox" style="width:20px;height:20px;"></i></div>
+                    <div class="stat-icon total"><i data-lucide="inbox"></i></div>
                     <div class="stat-label">Total Complaints</div>
-                    <div class="stat-value"><%= request.getAttribute("total") %></div>
+                    <div class="stat-value" data-count="<%= total %>"><%= total %></div>
                 </div>
                 <div class="stat-card pending">
-                    <div class="stat-icon pending"><i data-lucide="clock" style="width:20px;height:20px;"></i></div>
+                    <div class="stat-icon pending"><i data-lucide="clock"></i></div>
                     <div class="stat-label">Pending</div>
-                    <div class="stat-value"><%= request.getAttribute("pending") %></div>
+                    <div class="stat-value" data-count="<%= pending %>"><%= pending %></div>
                 </div>
                 <div class="stat-card inprogress">
-                    <div class="stat-icon inprogress"><i data-lucide="loader" style="width:20px;height:20px;"></i></div>
+                    <div class="stat-icon inprogress"><i data-lucide="loader"></i></div>
                     <div class="stat-label">In Progress</div>
-                    <div class="stat-value"><%= request.getAttribute("inProgress") %></div>
+                    <div class="stat-value" data-count="<%= inProgress %>"><%= inProgress %></div>
                 </div>
                 <div class="stat-card resolved">
-                    <div class="stat-icon resolved"><i data-lucide="check-circle-2" style="width:20px;height:20px;"></i></div>
+                    <div class="stat-icon resolved"><i data-lucide="check-circle-2"></i></div>
                     <div class="stat-label">Resolved</div>
-                    <div class="stat-value"><%= request.getAttribute("resolved") %></div>
+                    <div class="stat-value" data-count="<%= resolved %>"><%= resolved %></div>
                 </div>
             </div>
 
@@ -134,12 +140,7 @@
                 <table>
                     <thead>
                         <tr>
-                            <th>#</th>
-                            <th>Title</th>
-                            <th>Location</th>
-                            <th>Status</th>
-                            <th>Submitted</th>
-                            <th>Action</th>
+                            <th>ID</th><th>Details</th><th>Location</th><th>Status</th><th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -151,11 +152,13 @@
                             else badgeClass += "badge-resolved";
                         %>
                         <tr>
-                            <td style="color:var(--text-muted);font-size:13px;">#<%= c.getComplaintId() %></td>
-                            <td style="font-weight:500;"><%= c.getTitle() %></td>
+                            <td style="color:var(--primary);font-weight:700;font-family:'Syne',sans-serif;font-size:13px;">#<%= c.getComplaintId() %></td>
+                            <td>
+                                <div style="font-weight:500;color:var(--text-main);"><%= c.getTitle() %></div>
+                                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;"><%= c.getSubmittedAt() %></div>
+                            </td>
                             <td style="color:var(--text-muted);"><%= c.getLocationName() %></td>
                             <td><span class="<%= badgeClass %>"><%= status %></span></td>
-                            <td style="color:var(--text-muted);font-size:13px;"><%= c.getSubmittedAt() %></td>
                             <td>
                                 <a href="${pageContext.request.contextPath}/complaintDetail?id=<%= c.getComplaintId() %>"
                                    class="btn-secondary" style="padding:6px 14px;font-size:13px;">View</a>
@@ -166,19 +169,18 @@
                 </table>
                 </div>
                 <% } else { %>
-                    <div class="table-empty">
-                        <i data-lucide="inbox" style="width:40px;height:40px;color:var(--text-subtle);margin-bottom:12px;display:block;margin-left:auto;margin-right:auto;"></i>
-                        No complaints submitted yet.
-                        <p><a href="${pageContext.request.contextPath}/submitComplaint">Submit your first complaint →</a></p>
+                    <div style="padding: 60px 20px; text-align: center; color: var(--text-subtle);">
+                        <i data-lucide="inbox" style="width:40px; height:40px; margin-bottom:12px; opacity:0.2;display:block;margin-left:auto;margin-right:auto;"></i>
+                        <div style="font-size:15px; font-weight:500;">No complaints found</div>
+                        <p style="font-size:13px; margin-top:4px;">Start by submitting your first waste management report.</p>
                     </div>
                 <% } %>
             </div>
-
         </div>
     </div>
 </div>
+
 <script>
-    lucide.createIcons();
     function toggleSidebar() {
         const sidebar = document.getElementById('sidebar');
         const main = document.getElementById('main-content');
@@ -189,12 +191,34 @@
         lucide.createIcons();
         localStorage.setItem('sidebar-collapsed', collapsed);
     }
-    if (localStorage.getItem('sidebar-collapsed') === 'true') {
-        document.getElementById('sidebar').classList.add('collapsed');
-        document.getElementById('main-content').classList.add('sidebar-collapsed');
-        const icon = document.getElementById('toggle-icon');
-        if (icon) { icon.setAttribute('data-lucide', 'panel-left-open'); lucide.createIcons(); }
+
+    function initSidebar() {
+        lucide.createIcons();
+        if (localStorage.getItem('sidebar-collapsed') === 'true') {
+            const sidebar = document.getElementById('sidebar');
+            const main = document.getElementById('main-content');
+            const icon = document.getElementById('toggle-icon');
+            if (sidebar) sidebar.classList.add('collapsed');
+            if (main) main.classList.add('sidebar-collapsed');
+            if (icon) { icon.setAttribute('data-lucide', 'panel-left-open'); lucide.createIcons(); }
+        }
     }
+    initSidebar();
+
+    // Count-up animation
+    document.querySelectorAll('.stat-value').forEach(el => {
+        const target = parseInt(el.getAttribute('data-count'));
+        if (!target) return;
+        let count = 0;
+        const duration = 1500;
+        const step = target / (duration / 16);
+        const update = () => {
+            count += step;
+            if (count < target) { el.innerText = Math.floor(count); requestAnimationFrame(update); }
+            else { el.innerText = target; }
+        };
+        update();
+    });
 </script>
 </body>
 </html>

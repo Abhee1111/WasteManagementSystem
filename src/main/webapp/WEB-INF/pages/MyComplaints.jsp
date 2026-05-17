@@ -25,8 +25,8 @@
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <div class="sidebar-logo">
-                <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS">
-                <span class="sidebar-logo-text">Waste<span style="color:var(--primary)">MS</span></span>
+                <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS Logo" style="height:32px;width:auto;flex-shrink:0;">
+                <span class="sidebar-logo-text">WMS</span>
             </div>
             <button class="sidebar-toggle" onclick="toggleSidebar()">
                 <i data-lucide="panel-left-close" style="width:16px;height:16px;" id="toggle-icon"></i>
@@ -58,7 +58,7 @@
         </nav>
         <div class="sidebar-footer">
             <div class="sidebar-user">
-                <div class="user-avatar"><%= userInitial %></div>
+                <div class="user-avatar" style="background:linear-gradient(135deg, var(--info), #2563eb); color:#fff; font-weight:800;"><%= userInitial %></div>
                 <div class="user-info">
                     <div class="user-name"><%= userName %></div>
                     <div class="user-role">Citizen</div>
@@ -98,11 +98,8 @@
             <% } %>
 
             <div class="section-card">
-                <div class="section-header">
-                    <h2>All Complaints</h2>
-                </div>
+                <div class="section-header"><h2>All Complaints</h2></div>
 
-                <!-- Search -->
                 <div class="search-bar">
                     <form action="${pageContext.request.contextPath}/myComplaints" method="get"
                           style="display:flex;gap:10px;width:100%;align-items:center;">
@@ -126,15 +123,7 @@
                 <div style="overflow-x:auto;">
                 <table>
                     <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Title</th>
-                            <th>Location</th>
-                            <th>Map</th>
-                            <th>Status</th>
-                            <th>Submitted</th>
-                            <th>Action</th>
-                        </tr>
+                        <tr><th>#</th><th>Title</th><th>Location</th><th>Map</th><th>Status</th><th>Submitted</th><th>Action</th></tr>
                     </thead>
                     <tbody>
                         <% for (Complaint c : complaints) {
@@ -145,7 +134,7 @@
                             else badgeClass += "badge-resolved";
                         %>
                         <tr>
-                            <td style="color:var(--text-muted);font-size:13px;">#<%= c.getComplaintId() %></td>
+                            <td style="color:var(--primary);font-weight:700;font-family:'Syne',sans-serif;font-size:13px;">#<%= c.getComplaintId() %></td>
                             <td style="font-weight:500;"><%= c.getTitle() %></td>
                             <td style="color:var(--text-muted);"><%= c.getLocationName() %></td>
                             <td>
@@ -169,23 +158,17 @@
                 </table>
                 </div>
                 <% } else { %>
-                    <div class="table-empty">
-                        <i data-lucide="clipboard-list" style="width:40px;height:40px;color:var(--text-subtle);margin-bottom:12px;display:block;margin-left:auto;margin-right:auto;"></i>
-                        <% if (request.getAttribute("keyword") != null) { %>
-                            No complaints found for "<%= request.getAttribute("keyword") %>".
-                        <% } else { %>
-                            You have not submitted any complaints yet.
-                            <p><a href="${pageContext.request.contextPath}/submitComplaint">Submit your first one →</a></p>
-                        <% } %>
+                    <div style="padding: 100px 20px; text-align: center; color: var(--text-subtle);">
+                        <i data-lucide="clipboard-list" style="width:52px; height:52px; margin-bottom:16px; opacity:0.15;display:block;margin-left:auto;margin-right:auto;"></i>
+                        <div style="font-size:16px; font-weight:600; color:var(--text-main);">No complaints found</div>
+                        <p style="font-size:14px; margin-top:4px;">You haven't submitted any complaints yet. Your history will appear here.</p>
                     </div>
                 <% } %>
             </div>
-
         </div>
     </div>
 </div>
 <script>
-    lucide.createIcons();
     function toggleSidebar() {
         const sidebar = document.getElementById('sidebar');
         const main = document.getElementById('main-content');
@@ -196,12 +179,18 @@
         lucide.createIcons();
         localStorage.setItem('sidebar-collapsed', collapsed);
     }
-    if (localStorage.getItem('sidebar-collapsed') === 'true') {
-        document.getElementById('sidebar').classList.add('collapsed');
-        document.getElementById('main-content').classList.add('sidebar-collapsed');
-        const icon = document.getElementById('toggle-icon');
-        if (icon) { icon.setAttribute('data-lucide', 'panel-left-open'); lucide.createIcons(); }
+    function initSidebar() {
+        lucide.createIcons();
+        if (localStorage.getItem('sidebar-collapsed') === 'true') {
+            const sidebar = document.getElementById('sidebar');
+            const main = document.getElementById('main-content');
+            const icon = document.getElementById('toggle-icon');
+            if (sidebar) sidebar.classList.add('collapsed');
+            if (main) main.classList.add('sidebar-collapsed');
+            if (icon) { icon.setAttribute('data-lucide', 'panel-left-open'); lucide.createIcons(); }
+        }
     }
+    initSidebar();
 </script>
 </body>
 </html>

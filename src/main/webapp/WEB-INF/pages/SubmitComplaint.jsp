@@ -23,8 +23,8 @@
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <div class="sidebar-logo">
-                <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS">
-                <span class="sidebar-logo-text">Waste<span style="color:var(--primary)">MS</span></span>
+                <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS Logo" style="height:32px;width:auto;flex-shrink:0;">
+                <span class="sidebar-logo-text">WMS</span>
             </div>
             <button class="sidebar-toggle" onclick="toggleSidebar()">
                 <i data-lucide="panel-left-close" style="width:16px;height:16px;" id="toggle-icon"></i>
@@ -56,7 +56,7 @@
         </nav>
         <div class="sidebar-footer">
             <div class="sidebar-user">
-                <div class="user-avatar"><%= userInitial %></div>
+                <div class="user-avatar" style="background:linear-gradient(135deg, var(--info), #2563eb); color:#fff; font-weight:800;"><%= userInitial %></div>
                 <div class="user-info">
                     <div class="user-name"><%= userName %></div>
                     <div class="user-role">Citizen</div>
@@ -96,63 +96,49 @@
                 </div>
                 <div class="section-body">
                     <form action="${pageContext.request.contextPath}/submitComplaint" method="post">
-
                         <div class="form-group">
                             <label for="title">Complaint Title *</label>
-                            <input type="text" id="title" name="title"
-                                   class="form-control"
+                            <input type="text" id="title" name="title" class="form-control"
                                    placeholder="e.g. Uncollected garbage near main road"
                                    value="<%= request.getParameter("title") != null ? request.getParameter("title") : "" %>"
                                    required />
                         </div>
-
                         <div class="form-group">
                             <label for="description">Description *</label>
-                            <textarea id="description" name="description"
-                                      class="form-control"
+                            <textarea id="description" name="description" class="form-control"
                                       placeholder="Describe the waste issue in detail — what you saw, when it started, how severe it is..."
                                       required><%= request.getParameter("description") != null ? request.getParameter("description") : "" %></textarea>
                         </div>
-
                         <div class="form-group">
                             <label for="locationName">Location Name *</label>
-                            <input type="text" id="locationName" name="locationName"
-                                   class="form-control"
+                            <input type="text" id="locationName" name="locationName" class="form-control"
                                    placeholder="e.g. Baneshwor, Kathmandu"
                                    value="<%= request.getParameter("locationName") != null ? request.getParameter("locationName") : "" %>"
                                    required />
                         </div>
-
                         <div class="form-group">
                             <label for="locationLink">
                                 Location Link
                                 <span style="color:var(--text-subtle);font-weight:400;font-size:12px;text-transform:none;letter-spacing:0;">(optional — paste Google Maps link)</span>
                             </label>
-                            <input type="text" id="locationLink" name="locationLink"
-                                   class="form-control"
+                            <input type="text" id="locationLink" name="locationLink" class="form-control"
                                    placeholder="https://maps.google.com/..."
                                    value="<%= request.getParameter("locationLink") != null ? request.getParameter("locationLink") : "" %>" />
                         </div>
-
                         <div style="display:flex;gap:12px;margin-top:8px;">
                             <button type="submit" class="btn-primary" style="width:auto;padding:12px 32px;">
                                 <i data-lucide="send" style="width:15px;height:15px;"></i>
                                 Submit Complaint
                             </button>
-                            <a href="${pageContext.request.contextPath}/dashboard" class="btn-secondary">
-                                Cancel
-                            </a>
+                            <a href="${pageContext.request.contextPath}/dashboard" class="btn-secondary">Cancel</a>
                         </div>
-
                     </form>
                 </div>
             </div>
-
         </div>
     </div>
 </div>
 <script>
-    lucide.createIcons();
     function toggleSidebar() {
         const sidebar = document.getElementById('sidebar');
         const main = document.getElementById('main-content');
@@ -163,12 +149,18 @@
         lucide.createIcons();
         localStorage.setItem('sidebar-collapsed', collapsed);
     }
-    if (localStorage.getItem('sidebar-collapsed') === 'true') {
-        document.getElementById('sidebar').classList.add('collapsed');
-        document.getElementById('main-content').classList.add('sidebar-collapsed');
-        const icon = document.getElementById('toggle-icon');
-        if (icon) { icon.setAttribute('data-lucide', 'panel-left-open'); lucide.createIcons(); }
+    function initSidebar() {
+        lucide.createIcons();
+        if (localStorage.getItem('sidebar-collapsed') === 'true') {
+            const sidebar = document.getElementById('sidebar');
+            const main = document.getElementById('main-content');
+            const icon = document.getElementById('toggle-icon');
+            if (sidebar) sidebar.classList.add('collapsed');
+            if (main) main.classList.add('sidebar-collapsed');
+            if (icon) { icon.setAttribute('data-lucide', 'panel-left-open'); lucide.createIcons(); }
+        }
     }
+    initSidebar();
 </script>
 </body>
 </html>

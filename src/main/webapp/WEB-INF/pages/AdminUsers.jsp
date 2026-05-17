@@ -24,8 +24,8 @@
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <div class="sidebar-logo">
-                <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS">
-                <span class="sidebar-logo-text">WMS <span style="color:var(--warning)">Admin</span></span>
+                <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS Logo" style="height:32px;width:auto;flex-shrink:0;">
+                <span class="sidebar-logo-text">WMS</span>
             </div>
             <button class="sidebar-toggle" onclick="toggleSidebar()">
                 <i data-lucide="panel-left-close" style="width:16px;height:16px;" id="toggle-icon"></i>
@@ -53,7 +53,7 @@
         </nav>
         <div class="sidebar-footer">
             <div class="sidebar-user">
-                <div class="user-avatar" style="background:linear-gradient(135deg,#f59e0b,#d97706);"><%= userInitial %></div>
+                <div class="user-avatar" style="background:linear-gradient(135deg, var(--primary), #84cc16); color:#0b1120; font-weight:800;"><%= userInitial %></div>
                 <div class="user-info">
                     <div class="user-name"><%= userName %></div>
                     <div class="user-role">Administrator</div>
@@ -69,10 +69,7 @@
                 <div class="topbar-subtitle">View and manage all registered users</div>
             </div>
             <div class="topbar-right">
-                <div class="topbar-badge">
-                    <i data-lucide="shield" style="width:12px;height:12px;"></i>
-                    Admin Panel
-                </div>
+                <div class="topbar-badge"><i data-lucide="shield" style="width:12px;height:12px;"></i> Admin Panel</div>
             </div>
         </div>
 
@@ -93,7 +90,18 @@
 
             <div class="section-card">
                 <div class="section-header">
-                    <h2>All Users</h2>
+                    <h2>System Users</h2>
+                </div>
+
+                <div class="search-bar">
+                    <div class="search-input-wrap">
+                        <i data-lucide="search" style="width:16px;height:16px;"></i>
+                        <input type="text" id="userSearch" class="search-input"
+                               placeholder="Search by name, email, role or phone..."
+                               oninput="filterUsers(this.value)" />
+                    </div>
+                    <button class="btn-secondary" onclick="filterUsers(document.getElementById('userSearch').value)">Search</button>
+                    <button class="btn-secondary" onclick="document.getElementById('userSearch').value=''; filterUsers('');">Export Data</button>
                 </div>
 
                 <%
@@ -101,33 +109,36 @@
                     if (users != null && !users.isEmpty()) {
                 %>
                 <div style="overflow-x:auto;">
-                <table>
+                <table id="usersTable">
                     <thead>
                         <tr>
-                            <th>#</th>
-                            <th>Full Name</th>
-                            <th>Email</th>
-                            <th>Phone</th>
+                            <th>User Profile</th>
+                            <th>Contact</th>
                             <th>Role</th>
-                            <th>Status</th>
+                            <th>System Status</th>
                             <th>Failed Attempts</th>
-                            <th>Action</th>
+                            <th>Security</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <% for (User u : users) { %>
+                        <% for (User u : users) {
+                            String initial = (u.getFullName() != null && !u.getFullName().isEmpty())
+                                ? String.valueOf(u.getFullName().charAt(0)).toUpperCase() : "U";
+                        %>
                         <tr>
-                            <td style="color:var(--text-muted);font-size:13px;"><%= u.getUserId() %></td>
                             <td>
                                 <div style="display:flex;align-items:center;gap:10px;">
-                                    <div style="width:32px;height:32px;border-radius:8px;background:var(--primary-muted);color:var(--primary);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;flex-shrink:0;">
-                                        <%= u.getFullName().charAt(0) %>
+                                    <div style="width:36px;height:36px;border-radius:10px;background:var(--primary-muted);color:var(--primary);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;flex-shrink:0;"><%= initial %></div>
+                                    <div>
+                                        <div style="font-weight:600;color:var(--text-main);"><%= u.getFullName() %></div>
+                                        <div style="font-size:12px;color:var(--text-muted);">ID: <%= u.getUserId() %></div>
                                     </div>
-                                    <span style="font-weight:500;"><%= u.getFullName() %></span>
                                 </div>
                             </td>
-                            <td style="color:var(--text-muted);font-size:13px;"><%= u.getEmail() %></td>
-                            <td style="color:var(--text-muted);font-size:13px;"><%= u.getPhone() %></td>
+                            <td>
+                                <div style="font-size:13px;color:var(--text-muted);"><%= u.getEmail() %></div>
+                                <div style="font-size:12px;color:var(--text-subtle);margin-top:2px;"><%= u.getPhone() %></div>
+                            </td>
                             <td>
                                 <span class="badge <%= "admin".equals(u.getRole()) ? "badge-resolved" : "badge-inprogress" %>">
                                     <%= u.getRole() %>
@@ -140,25 +151,22 @@
                                     <span class="badge badge-resolved">Active</span>
                                 <% } %>
                             </td>
-                            <td style="text-align:center;color:<%= u.getFailedAttempts() > 0 ? "var(--warning)" : "var(--text-muted)" %>;font-weight:<%= u.getFailedAttempts() > 0 ? "600" : "400" %>;">
+                            <td style="text-align:center; color:<%= u.getFailedAttempts() > 0 ? "var(--warning)" : "var(--text-muted)" %>; font-weight:<%= u.getFailedAttempts() > 0 ? "700" : "400" %>;">
                                 <%= u.getFailedAttempts() %>
                             </td>
                             <td>
                                 <% if (!"admin".equals(u.getRole())) { %>
-                                    <form action="${pageContext.request.contextPath}/admin/users"
-                                          method="post" style="display:inline;">
+                                    <form action="${pageContext.request.contextPath}/admin/users" method="post" style="display:inline;">
                                         <input type="hidden" name="userId" value="<%= u.getUserId() %>" />
                                         <% if (u.isLocked()) { %>
                                             <input type="hidden" name="action" value="unlock" />
                                             <button type="submit" class="btn-secondary" style="padding:6px 14px;font-size:13px;">
-                                                <i data-lucide="unlock" style="width:13px;height:13px;"></i>
-                                                Unlock
+                                                <i data-lucide="unlock" style="width:13px;height:13px;"></i> Unlock
                                             </button>
                                         <% } else { %>
                                             <input type="hidden" name="action" value="lock" />
                                             <button type="submit" class="btn-danger">
-                                                <i data-lucide="lock" style="width:13px;height:13px;"></i>
-                                                Lock
+                                                <i data-lucide="lock" style="width:13px;height:13px;"></i> Lock
                                             </button>
                                         <% } %>
                                     </form>
@@ -172,18 +180,28 @@
                 </table>
                 </div>
                 <% } else { %>
-                    <div class="table-empty">
-                        <i data-lucide="users" style="width:40px;height:40px;color:var(--text-subtle);margin-bottom:12px;display:block;margin-left:auto;margin-right:auto;"></i>
-                        No users found.
-                    </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User Profile</th><th>Contact</th><th>Role</th><th>System Status</th><th>Joined</th><th>Security</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="6" style="padding: 80px 20px; text-align: center; color: var(--text-subtle);">
+                                <i data-lucide="users" style="width:48px; height:48px; margin-bottom:16px; opacity:0.15;display:block;margin-left:auto;margin-right:auto;"></i>
+                                <div style="font-size:16px; font-weight:600; color:var(--text-main);">No users found</div>
+                                <p style="font-size:14px; margin-top:4px;">System accounts will appear here once they are registered or added.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
                 <% } %>
             </div>
-
         </div>
     </div>
 </div>
 <script>
-    lucide.createIcons();
     function toggleSidebar() {
         const sidebar = document.getElementById('sidebar');
         const main = document.getElementById('main-content');
@@ -194,11 +212,25 @@
         lucide.createIcons();
         localStorage.setItem('sidebar-collapsed', collapsed);
     }
-    if (localStorage.getItem('sidebar-collapsed') === 'true') {
-        document.getElementById('sidebar').classList.add('collapsed');
-        document.getElementById('main-content').classList.add('sidebar-collapsed');
-        const icon = document.getElementById('toggle-icon');
-        if (icon) { icon.setAttribute('data-lucide', 'panel-left-open'); lucide.createIcons(); }
+    function initSidebar() {
+        lucide.createIcons();
+        if (localStorage.getItem('sidebar-collapsed') === 'true') {
+            const sidebar = document.getElementById('sidebar');
+            const main = document.getElementById('main-content');
+            const icon = document.getElementById('toggle-icon');
+            if (sidebar) sidebar.classList.add('collapsed');
+            if (main) main.classList.add('sidebar-collapsed');
+            if (icon) { icon.setAttribute('data-lucide', 'panel-left-open'); lucide.createIcons(); }
+        }
+    }
+    initSidebar();
+
+    function filterUsers(query) {
+        const q = query.toLowerCase();
+        const rows = document.querySelectorAll('#usersTable tbody tr');
+        rows.forEach(row => {
+            row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
     }
 </script>
 </body>

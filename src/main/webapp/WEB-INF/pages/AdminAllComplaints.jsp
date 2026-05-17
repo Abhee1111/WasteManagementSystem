@@ -25,8 +25,8 @@
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <div class="sidebar-logo">
-                <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS">
-                <span class="sidebar-logo-text">WMS <span style="color:var(--warning)">Admin</span></span>
+                <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS Logo" style="height:32px;width:auto;flex-shrink:0;">
+                <span class="sidebar-logo-text">WMS</span>
             </div>
             <button class="sidebar-toggle" onclick="toggleSidebar()">
                 <i data-lucide="panel-left-close" style="width:16px;height:16px;" id="toggle-icon"></i>
@@ -54,7 +54,7 @@
         </nav>
         <div class="sidebar-footer">
             <div class="sidebar-user">
-                <div class="user-avatar" style="background:linear-gradient(135deg,#f59e0b,#d97706);"><%= userInitial %></div>
+                <div class="user-avatar" style="background:linear-gradient(135deg, var(--primary), #84cc16); color:#0b1120; font-weight:800;"><%= userInitial %></div>
                 <div class="user-info">
                     <div class="user-name"><%= userName %></div>
                     <div class="user-role">Administrator</div>
@@ -70,26 +70,13 @@
                 <div class="topbar-subtitle">View and manage all submitted complaints</div>
             </div>
             <div class="topbar-right">
-                <div class="topbar-badge">
-                    <i data-lucide="shield" style="width:12px;height:12px;"></i>
-                    Admin Panel
-                </div>
+                <div class="topbar-badge"><i data-lucide="shield" style="width:12px;height:12px;"></i> Admin Panel</div>
             </div>
         </div>
 
         <div class="page-content">
-
-            <% if (request.getAttribute("error") != null) { %>
-                <div class="alert alert-error">
-                    <i data-lucide="alert-circle" style="width:16px;height:16px;flex-shrink:0;"></i>
-                    <%= request.getAttribute("error") %>
-                </div>
-            <% } %>
-
             <div class="section-card">
-                <div class="section-header">
-                    <h2>Complaints List</h2>
-                </div>
+                <div class="section-header"><h2>Complaints List</h2></div>
 
                 <div class="search-bar">
                     <form action="${pageContext.request.contextPath}/admin/allComplaints" method="get"
@@ -97,12 +84,12 @@
                         <div class="search-input-wrap">
                             <i data-lucide="search" style="width:16px;height:16px;"></i>
                             <input type="text" name="keyword" class="search-input"
-                                   placeholder="Search by title, location, status or user..."
+                                   placeholder="Search by ID, title, location, status or user..."
                                    value="<%= request.getAttribute("keyword") != null ? request.getAttribute("keyword") : "" %>" />
                         </div>
                         <button type="submit" class="btn-secondary">Search</button>
                         <% if (request.getAttribute("keyword") != null) { %>
-                            <a href="${pageContext.request.contextPath}/admin/allComplaints" class="btn-secondary">Clear</a>
+                            <a href="${pageContext.request.contextPath}/admin/allComplaints" class="btn-secondary">Clear Filter</a>
                         <% } %>
                     </form>
                 </div>
@@ -114,16 +101,7 @@
                 <div style="overflow-x:auto;">
                 <table>
                     <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Title</th>
-                            <th>Submitted By</th>
-                            <th>Location</th>
-                            <th>Map</th>
-                            <th>Status</th>
-                            <th>Submitted</th>
-                            <th>Action</th>
-                        </tr>
+                        <tr><th>ID</th><th>Details</th><th>Submitted By</th><th>Location</th><th>Status</th><th>Submitted</th><th>Action</th></tr>
                     </thead>
                     <tbody>
                         <% for (Complaint c : complaints) {
@@ -134,17 +112,18 @@
                             else badgeClass += "badge-resolved";
                         %>
                         <tr>
-                            <td style="color:var(--text-muted);font-size:13px;">#<%= c.getComplaintId() %></td>
-                            <td style="font-weight:500;"><%= c.getTitle() %></td>
-                            <td style="color:var(--text-muted);"><%= c.getUserName() %></td>
-                            <td style="color:var(--text-muted);"><%= c.getLocationName() %></td>
+                            <td style="color:var(--primary);font-weight:700;font-family:'Syne',sans-serif;font-size:13px;">#<%= c.getComplaintId() %></td>
                             <td>
+                                <div style="font-weight:500;color:var(--text-main);"><%= c.getTitle() %></div>
+                                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;"><%= c.getSubmittedAt() %></div>
+                            </td>
+                            <td style="color:var(--text-muted);"><%= c.getUserName() %></td>
+                            <td style="color:var(--text-muted);">
+                                <%= c.getLocationName() %>
                                 <% if (c.getLocationLink() != null && !c.getLocationLink().isEmpty()) { %>
-                                    <a href="<%= c.getLocationLink() %>" target="_blank" style="display:inline-flex;align-items:center;gap:4px;font-size:13px;">
-                                        <i data-lucide="map-pin" style="width:13px;height:13px;"></i> View
+                                    <a href="<%= c.getLocationLink() %>" target="_blank" style="display:inline-flex;align-items:center;gap:3px;font-size:12px;margin-left:6px;">
+                                        <i data-lucide="map-pin" style="width:12px;height:12px;"></i>
                                     </a>
-                                <% } else { %>
-                                    <span style="color:var(--text-subtle);font-size:13px;">N/A</span>
                                 <% } %>
                             </td>
                             <td><span class="<%= badgeClass %>"><%= status %></span></td>
@@ -159,22 +138,26 @@
                 </table>
                 </div>
                 <% } else { %>
-                    <div class="table-empty">
-                        <i data-lucide="inbox" style="width:40px;height:40px;color:var(--text-subtle);margin-bottom:12px;display:block;margin-left:auto;margin-right:auto;"></i>
-                        <% if (request.getAttribute("keyword") != null) { %>
-                            No complaints found for "<%= request.getAttribute("keyword") %>".
-                        <% } else { %>
-                            No complaints submitted yet.
-                        <% } %>
-                    </div>
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Details</th><th>Submitted By</th><th>Location</th><th>Priority</th><th>Status</th><th>Submitted</th><th>Action</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="8" style="padding: 100px 20px; text-align: center; color: var(--text-subtle);">
+                                <i data-lucide="clipboard-list" style="width:52px; height:52px; margin-bottom:16px; opacity:0.15;display:block;margin-left:auto;margin-right:auto;"></i>
+                                <div style="font-size:16px; font-weight:600; color:var(--text-main);">No complaints found</div>
+                                <p style="font-size:14px; margin-top:4px;">The system is currently clean. New submissions will appear here.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
                 <% } %>
             </div>
-
         </div>
     </div>
 </div>
 <script>
-    lucide.createIcons();
     function toggleSidebar() {
         const sidebar = document.getElementById('sidebar');
         const main = document.getElementById('main-content');
@@ -185,12 +168,18 @@
         lucide.createIcons();
         localStorage.setItem('sidebar-collapsed', collapsed);
     }
-    if (localStorage.getItem('sidebar-collapsed') === 'true') {
-        document.getElementById('sidebar').classList.add('collapsed');
-        document.getElementById('main-content').classList.add('sidebar-collapsed');
-        const icon = document.getElementById('toggle-icon');
-        if (icon) { icon.setAttribute('data-lucide', 'panel-left-open'); lucide.createIcons(); }
+    function initSidebar() {
+        lucide.createIcons();
+        if (localStorage.getItem('sidebar-collapsed') === 'true') {
+            const sidebar = document.getElementById('sidebar');
+            const main = document.getElementById('main-content');
+            const icon = document.getElementById('toggle-icon');
+            if (sidebar) sidebar.classList.add('collapsed');
+            if (main) main.classList.add('sidebar-collapsed');
+            if (icon) { icon.setAttribute('data-lucide', 'panel-left-open'); lucide.createIcons(); }
+        }
     }
+    initSidebar();
 </script>
 </body>
 </html>

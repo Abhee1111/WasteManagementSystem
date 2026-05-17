@@ -18,55 +18,35 @@
     <div class="auth-branding">
         <div class="branding-content">
             <div class="branding-logo">
-                <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS Logo">
-                <span>Waste<em>MS</em></span>
+                <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS Logo" style="height:36px;width:auto;">
+                <span>WMS</span>
             </div>
 
             <div class="branding-illustration">
-                <img src="${pageContext.request.contextPath}/images/wms_reference_img.png" alt="WMS Illustration">
+                <img src="${pageContext.request.contextPath}/images/wms_reference_img.png" alt="Illustration" style="width:100%;max-width:420px;height:240px;object-fit:cover;border:1px solid var(--border-strong);border-radius:var(--radius-lg);">
             </div>
 
             <div class="branding-text">
                 <h2>Clean Cities,<br><span>Smarter Solutions</span></h2>
-                <p>Report waste issues in your community and track resolutions in real-time. Together we build a cleaner, greener Kathmandu.</p>
+                <p>Report waste issues in your community and track resolutions in real-time. Together we build a cleaner, greener city.</p>
             </div>
 
             <div class="branding-grid">
                 <div class="grid-item">
-                    <div class="grid-item-icon">
-                        <i data-lucide="shield-check" style="width:18px;height:18px;"></i>
-                    </div>
-                    <div>
-                        <h4>Secure Access</h4>
-                        <p>Enterprise-grade security for your account.</p>
-                    </div>
+                    <div class="grid-item-icon"><i data-lucide="shield-check" style="width:18px;height:18px;"></i></div>
+                    <div><h4>Secure Access</h4><p>Enterprise-grade security for your account.</p></div>
                 </div>
                 <div class="grid-item">
-                    <div class="grid-item-icon">
-                        <i data-lucide="zap" style="width:18px;height:18px;"></i>
-                    </div>
-                    <div>
-                        <h4>Real-time Updates</h4>
-                        <p>Track complaint status live.</p>
-                    </div>
+                    <div class="grid-item-icon"><i data-lucide="zap" style="width:18px;height:18px;"></i></div>
+                    <div><h4>Real-time Updates</h4><p>Track complaint status live.</p></div>
                 </div>
                 <div class="grid-item">
-                    <div class="grid-item-icon">
-                        <i data-lucide="map-pin" style="width:18px;height:18px;"></i>
-                    </div>
-                    <div>
-                        <h4>Location Tracking</h4>
-                        <p>Pinpoint issues on the map.</p>
-                    </div>
+                    <div class="grid-item-icon"><i data-lucide="map-pin" style="width:18px;height:18px;"></i></div>
+                    <div><h4>Location Tracking</h4><p>Pinpoint issues on the map.</p></div>
                 </div>
                 <div class="grid-item">
-                    <div class="grid-item-icon">
-                        <i data-lucide="bar-chart-2" style="width:18px;height:18px;"></i>
-                    </div>
-                    <div>
-                        <h4>Analytics</h4>
-                        <p>Insights on waste patterns.</p>
-                    </div>
+                    <div class="grid-item-icon"><i data-lucide="bar-chart-2" style="width:18px;height:18px;"></i></div>
+                    <div><h4>Analytics</h4><p>Insights on waste patterns.</p></div>
                 </div>
             </div>
         </div>
@@ -82,7 +62,7 @@
             <div class="auth-card">
                 <div class="auth-header">
                     <div class="logo-wrapper">
-                        <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS" style="height:32px;">
+                        <i data-lucide="leaf" style="height:32px;width:32px;color:#0b1120;"></i>
                     </div>
                     <h2>Welcome back</h2>
                     <p>Sign in to manage your complaints</p>
@@ -105,22 +85,21 @@
                 <form action="${pageContext.request.contextPath}/login" method="post">
                     <div class="form-group">
                         <label for="email">Email Address</label>
-                        <input type="email" id="email" name="email"
-                               class="form-control"
-                               placeholder="name@example.com"
-                               required autocomplete="email" />
+                        <input type="email" id="email" name="email" class="form-control"
+                               placeholder="name@example.com" required autocomplete="email" />
                     </div>
 
                     <div class="form-group">
                         <label for="password">Password</label>
                         <div class="password-wrapper">
-                            <input type="password" id="password" name="password"
-                                   class="form-control"
-                                   placeholder="Enter your password"
+                            <input type="password" id="password" name="password" class="form-control"
                                    required autocomplete="current-password" />
                             <button type="button" class="eye-btn" onclick="togglePassword('password', this)">
                                 <i data-lucide="eye" style="width:18px;height:18px;"></i>
                             </button>
+                        </div>
+                        <div style="margin-top:8px; text-align:right;">
+                            <a href="javascript:void(0)" onclick="showForgotMsg()" style="font-size:12px; color:var(--primary); text-decoration:none; font-weight:600;">Forgot password?</a>
                         </div>
                     </div>
 
@@ -136,16 +115,16 @@
 
 <script>
     lucide.createIcons();
+
+    function showForgotMsg() {
+        window.location.href = "${pageContext.request.contextPath}/forgotPassword";
+    }
+
     function togglePassword(fieldId, btn) {
         const input = document.getElementById(fieldId);
         const icon = btn.querySelector('i');
-        if (input.type === "password") {
-            input.type = "text";
-            icon.setAttribute('data-lucide', 'eye-off');
-        } else {
-            input.type = "password";
-            icon.setAttribute('data-lucide', 'eye');
-        }
+        if (input.type === "password") { input.type = "text"; icon.setAttribute('data-lucide', 'eye-off'); }
+        else { input.type = "password"; icon.setAttribute('data-lucide', 'eye'); }
         lucide.createIcons();
     }
 </script>

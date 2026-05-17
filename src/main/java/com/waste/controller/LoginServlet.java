@@ -23,6 +23,11 @@ public class LoginServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
+        // Prevent browser from caching this page
+        response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+        response.setHeader("Pragma", "no-cache");
+        response.setDateHeader("Expires", 0);
+
         // Show success message if redirected from registration
         String registered = request.getParameter("registered");
         if ("true".equals(registered)) {
@@ -31,6 +36,11 @@ public class LoginServlet extends HttpServlet {
 
         request.getRequestDispatcher("/WEB-INF/pages/Login.jsp")
                .forward(request, response);
+        
+        String passwordReset = request.getParameter("passwordReset");
+        if ("true".equals(passwordReset)) {
+            request.setAttribute("success", "Password reset successfully! Please login with your new password.");
+        }
     }
 
     // Handle login form submission
@@ -44,7 +54,7 @@ public class LoginServlet extends HttpServlet {
         // Basic empty field check
         if (email.isEmpty() || password.isEmpty()) {
             request.setAttribute("error", "Email and password are required.");
-            request.getRequestDispatcher("WEB-INF/pages/Login.jsp").forward(request, response);
+            request.getRequestDispatcher("/WEB-INF/pages/Login.jsp").forward(request, response);
             return;
         }
 

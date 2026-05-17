@@ -30,8 +30,8 @@
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <div class="sidebar-logo">
-                <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS">
-                <span class="sidebar-logo-text">Waste<span style="color:var(--primary)">MS</span></span>
+                <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS Logo" style="height:32px;width:auto;flex-shrink:0;">
+                <span class="sidebar-logo-text">WMS</span>
             </div>
             <button class="sidebar-toggle" onclick="toggleSidebar()">
                 <i data-lucide="panel-left-close" style="width:16px;height:16px;" id="toggle-icon"></i>
@@ -63,7 +63,7 @@
         </nav>
         <div class="sidebar-footer">
             <div class="sidebar-user">
-                <div class="user-avatar"><%= userInitial %></div>
+                <div class="user-avatar" style="background:linear-gradient(135deg, var(--info), #2563eb); color:#fff; font-weight:800;"><%= userInitial %></div>
                 <div class="user-info">
                     <div class="user-name"><%= userName %></div>
                     <div class="user-role">Citizen</div>
@@ -87,14 +87,6 @@
         </div>
 
         <div class="page-content">
-
-            <% if (request.getAttribute("error") != null) { %>
-                <div class="alert alert-error">
-                    <i data-lucide="alert-circle" style="width:16px;height:16px;flex-shrink:0;"></i>
-                    <%= request.getAttribute("error") %>
-                </div>
-            <% } %>
-
             <% if (c != null) { %>
             <div class="section-card" style="max-width:760px;">
                 <div class="section-header">
@@ -104,59 +96,31 @@
                 <div class="section-body">
                     <table class="detail-table">
                         <tbody>
-                            <tr>
-                                <td class="dt-label">Complaint ID</td>
-                                <td class="dt-value" style="color:var(--text-muted);">#<%= c.getComplaintId() %></td>
-                            </tr>
-                            <tr>
-                                <td class="dt-label">Title</td>
-                                <td class="dt-value"><%= c.getTitle() %></td>
-                            </tr>
-                            <tr>
-                                <td class="dt-label">Description</td>
-                                <td class="dt-value" style="line-height:1.7;"><%= c.getDescription() %></td>
-                            </tr>
-                            <tr>
-                                <td class="dt-label">Location Name</td>
-                                <td class="dt-value"><%= c.getLocationName() %></td>
-                            </tr>
-                            <tr>
-                                <td class="dt-label">Location Link</td>
-                                <td class="dt-value">
-                                    <% if (c.getLocationLink() != null && !c.getLocationLink().isEmpty()) { %>
-                                        <a href="<%= c.getLocationLink() %>" target="_blank"
-                                           style="display:inline-flex;align-items:center;gap:5px;">
-                                            <i data-lucide="map-pin" style="width:14px;height:14px;"></i>
-                                            View on Map
-                                        </a>
-                                    <% } else { %>
-                                        <span style="color:var(--text-subtle);">Not provided</span>
-                                    <% } %>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="dt-label">Status</td>
-                                <td class="dt-value"><span class="<%= badgeClass %>"><%= status %></span></td>
-                            </tr>
-                            <tr>
-                                <td class="dt-label">Submitted At</td>
-                                <td class="dt-value" style="color:var(--text-muted);"><%= c.getSubmittedAt() %></td>
-                            </tr>
-                            <tr>
-                                <td class="dt-label">Last Updated</td>
-                                <td class="dt-value" style="color:var(--text-muted);"><%= c.getUpdatedAt() %></td>
-                            </tr>
+                            <tr><td class="dt-label">Complaint ID</td><td class="dt-value" style="color:var(--text-muted);">#<%= c.getComplaintId() %></td></tr>
+                            <tr><td class="dt-label">Title</td><td class="dt-value"><%= c.getTitle() %></td></tr>
+                            <tr><td class="dt-label">Description</td><td class="dt-value" style="line-height:1.7;"><%= c.getDescription() %></td></tr>
+                            <tr><td class="dt-label">Location Name</td><td class="dt-value"><%= c.getLocationName() %></td></tr>
+                            <tr><td class="dt-label">Location Link</td><td class="dt-value">
+                                <% if (c.getLocationLink() != null && !c.getLocationLink().isEmpty()) { %>
+                                    <a href="<%= c.getLocationLink() %>" target="_blank" style="display:inline-flex;align-items:center;gap:5px;">
+                                        <i data-lucide="map-pin" style="width:14px;height:14px;"></i> View on Map
+                                    </a>
+                                <% } else { %>
+                                    <span style="color:var(--text-subtle);">Not provided</span>
+                                <% } %>
+                            </td></tr>
+                            <tr><td class="dt-label">Status</td><td class="dt-value"><span class="<%= badgeClass %>"><%= status %></span></td></tr>
+                            <tr><td class="dt-label">Submitted At</td><td class="dt-value" style="color:var(--text-muted);"><%= c.getSubmittedAt() %></td></tr>
+                            <tr><td class="dt-label">Last Updated</td><td class="dt-value" style="color:var(--text-muted);"><%= c.getUpdatedAt() %></td></tr>
                         </tbody>
                     </table>
                 </div>
             </div>
             <% } %>
-
         </div>
     </div>
 </div>
 <script>
-    lucide.createIcons();
     function toggleSidebar() {
         const sidebar = document.getElementById('sidebar');
         const main = document.getElementById('main-content');
@@ -167,12 +131,18 @@
         lucide.createIcons();
         localStorage.setItem('sidebar-collapsed', collapsed);
     }
-    if (localStorage.getItem('sidebar-collapsed') === 'true') {
-        document.getElementById('sidebar').classList.add('collapsed');
-        document.getElementById('main-content').classList.add('sidebar-collapsed');
-        const icon = document.getElementById('toggle-icon');
-        if (icon) { icon.setAttribute('data-lucide', 'panel-left-open'); lucide.createIcons(); }
+    function initSidebar() {
+        lucide.createIcons();
+        if (localStorage.getItem('sidebar-collapsed') === 'true') {
+            const sidebar = document.getElementById('sidebar');
+            const main = document.getElementById('main-content');
+            const icon = document.getElementById('toggle-icon');
+            if (sidebar) sidebar.classList.add('collapsed');
+            if (main) main.classList.add('sidebar-collapsed');
+            if (icon) { icon.setAttribute('data-lucide', 'panel-left-open'); lucide.createIcons(); }
+        }
     }
+    initSidebar();
 </script>
 </body>
 </html>

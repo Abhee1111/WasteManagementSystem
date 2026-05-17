@@ -26,8 +26,8 @@
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <div class="sidebar-logo">
-                <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS">
-                <span class="sidebar-logo-text">Waste<span style="color:var(--primary)">MS</span></span>
+                <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS Logo" style="height:32px;width:auto;flex-shrink:0;">
+                <span class="sidebar-logo-text">WMS</span>
             </div>
             <button class="sidebar-toggle" onclick="toggleSidebar()">
                 <i data-lucide="panel-left-close" style="width:16px;height:16px;" id="toggle-icon"></i>
@@ -59,7 +59,7 @@
         </nav>
         <div class="sidebar-footer">
             <div class="sidebar-user">
-                <div class="user-avatar"><%= userInitial %></div>
+                <div class="user-avatar" style="background:linear-gradient(135deg, var(--info), #2563eb); color:#fff; font-weight:800;"><%= userInitial %></div>
                 <div class="user-info">
                     <div class="user-name"><%= userName %></div>
                     <div class="user-role">Citizen</div>
@@ -91,13 +91,11 @@
                 </div>
             <% } %>
 
-            <!-- Profile Header Card -->
+            <!-- Profile hero -->
             <% if (u != null) { %>
-            <div class="section-card" style="max-width:760px;margin-bottom:24px;">
+            <div class="section-card" style="max-width:760px;margin-bottom:20px;">
                 <div class="section-body" style="display:flex;align-items:center;gap:20px;">
-                    <div style="width:64px;height:64px;background:linear-gradient(135deg,var(--primary),var(--primary-hover));border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:#0b1120;flex-shrink:0;">
-                        <%= u.getFullName().charAt(0) %>
-                    </div>
+                    <div style="width:64px;height:64px;background:linear-gradient(135deg, var(--info), #2563eb);border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:#fff;flex-shrink:0;"><%= u.getFullName().charAt(0) %></div>
                     <div>
                         <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--text-main);"><%= u.getFullName() %></div>
                         <div style="font-size:14px;color:var(--text-muted);margin-top:3px;"><%= u.getEmail() %></div>
@@ -107,14 +105,10 @@
             </div>
             <% } %>
 
-            <!-- Tab Bar -->
-            <div class="tab-bar" style="margin-bottom:20px;">
-                <button class="tab-btn <%= "profile".equals(activeTab) ? "active" : "" %>" onclick="switchTab('profile')">
-                    Profile Info
-                </button>
-                <button class="tab-btn <%= "password".equals(activeTab) ? "active" : "" %>" onclick="switchTab('password')">
-                    Change Password
-                </button>
+            <!-- Tab bar -->
+            <div class="tab-bar">
+                <button class="tab-btn <%= "profile".equals(activeTab) ? "active" : "" %>" onclick="switchTab('profile', this)">Profile Info</button>
+                <button class="tab-btn <%= "password".equals(activeTab) ? "active" : "" %>" onclick="switchTab('password', this)">Change Password</button>
             </div>
 
             <!-- Profile Tab -->
@@ -122,44 +116,28 @@
                 <div class="section-card" style="max-width:760px;">
                     <div class="section-header"><h2>Account Information</h2></div>
                     <div class="section-body">
-
                         <% if ("profile".equals(activeTab) && errorMessage != null) { %>
                             <div class="alert alert-error">
                                 <i data-lucide="alert-circle" style="width:16px;height:16px;flex-shrink:0;"></i>
                                 <%= errorMessage %>
                             </div>
                         <% } %>
-
                         <% if (u != null) { %>
-                        <div class="info-row">
-                            <span class="info-label">Email</span>
-                            <span class="info-value"><%= u.getEmail() %></span>
-                        </div>
-                        <div class="info-row" style="margin-bottom:24px;">
-                            <span class="info-label">Role</span>
-                            <span class="info-value"><%= u.getRole() %></span>
-                        </div>
+                        <div class="info-row"><span class="info-label">Email</span><span class="info-value"><%= u.getEmail() %></span></div>
+                        <div class="info-row" style="margin-bottom:20px;"><span class="info-label">Role</span><span class="info-value"><%= u.getRole() %></span></div>
                         <% } %>
-
                         <form action="${pageContext.request.contextPath}/profile" method="post">
                             <input type="hidden" name="action" value="updateProfile" />
-
                             <div class="form-group">
                                 <label for="fullName">Full Name</label>
-                                <input type="text" id="fullName" name="fullName"
-                                       class="form-control"
-                                       value="<%= u != null ? u.getFullName() : "" %>"
-                                       placeholder="Enter your full name" required />
+                                <input type="text" id="fullName" name="fullName" class="form-control"
+                                       value="<%= u != null ? u.getFullName() : "" %>" required />
                             </div>
-
                             <div class="form-group">
                                 <label for="phone">Phone Number</label>
-                                <input type="text" id="phone" name="phone"
-                                       class="form-control"
-                                       value="<%= u != null ? u.getPhone() : "" %>"
-                                       placeholder="Enter 10 digit phone number" required />
+                                <input type="text" id="phone" name="phone" class="form-control"
+                                       value="<%= u != null ? u.getPhone() : "" %>" required />
                             </div>
-
                             <button type="submit" class="btn-primary" style="width:auto;padding:12px 28px;">
                                 <i data-lucide="save" style="width:15px;height:15px;"></i>
                                 Update Profile
@@ -174,50 +152,35 @@
                 <div class="section-card" style="max-width:760px;">
                     <div class="section-header"><h2>Change Password</h2></div>
                     <div class="section-body">
-
                         <% if ("password".equals(activeTab) && errorMessage != null) { %>
                             <div class="alert alert-error">
                                 <i data-lucide="alert-circle" style="width:16px;height:16px;flex-shrink:0;"></i>
                                 <%= errorMessage %>
                             </div>
                         <% } %>
-
                         <form action="${pageContext.request.contextPath}/profile" method="post">
                             <input type="hidden" name="action" value="changePassword" />
-
                             <div class="form-group">
                                 <label>Current Password</label>
                                 <div class="password-wrapper">
-                                    <input type="password" id="currentPassword" name="currentPassword"
-                                           class="form-control" placeholder="Enter current password" required />
-                                    <button type="button" class="eye-btn" onclick="togglePass('currentPassword', this)">
-                                        <i data-lucide="eye" style="width:18px;height:18px;"></i>
-                                    </button>
+                                    <input type="password" id="currentPassword" name="currentPassword" class="form-control" placeholder="Enter current password" required />
+                                    <button type="button" class="eye-btn" onclick="togglePass('currentPassword', this)"><i data-lucide="eye" style="width:18px;height:18px;"></i></button>
                                 </div>
                             </div>
-
                             <div class="form-group">
                                 <label>New Password</label>
                                 <div class="password-wrapper">
-                                    <input type="password" id="newPassword" name="newPassword"
-                                           class="form-control" placeholder="Enter new password (min 8 chars)" required />
-                                    <button type="button" class="eye-btn" onclick="togglePass('newPassword', this)">
-                                        <i data-lucide="eye" style="width:18px;height:18px;"></i>
-                                    </button>
+                                    <input type="password" id="newPassword" name="newPassword" class="form-control" placeholder="Enter new password (min 8 chars)" required />
+                                    <button type="button" class="eye-btn" onclick="togglePass('newPassword', this)"><i data-lucide="eye" style="width:18px;height:18px;"></i></button>
                                 </div>
                             </div>
-
                             <div class="form-group">
                                 <label>Retype New Password</label>
                                 <div class="password-wrapper">
-                                    <input type="password" id="retypePassword" name="retypePassword"
-                                           class="form-control" placeholder="Retype new password" required />
-                                    <button type="button" class="eye-btn" onclick="togglePass('retypePassword', this)">
-                                        <i data-lucide="eye" style="width:18px;height:18px;"></i>
-                                    </button>
+                                    <input type="password" id="retypePassword" name="retypePassword" class="form-control" placeholder="Retype new password" required />
+                                    <button type="button" class="eye-btn" onclick="togglePass('retypePassword', this)"><i data-lucide="eye" style="width:18px;height:18px;"></i></button>
                                 </div>
                             </div>
-
                             <button type="submit" class="btn-primary" style="width:auto;padding:12px 28px;">
                                 <i data-lucide="lock" style="width:15px;height:15px;"></i>
                                 Change Password
@@ -230,9 +193,8 @@
         </div>
     </div>
 </div>
-<script>
-    lucide.createIcons();
 
+<script>
     function toggleSidebar() {
         const sidebar = document.getElementById('sidebar');
         const main = document.getElementById('main-content');
@@ -243,30 +205,31 @@
         lucide.createIcons();
         localStorage.setItem('sidebar-collapsed', collapsed);
     }
-    if (localStorage.getItem('sidebar-collapsed') === 'true') {
-        document.getElementById('sidebar').classList.add('collapsed');
-        document.getElementById('main-content').classList.add('sidebar-collapsed');
-        const icon = document.getElementById('toggle-icon');
-        if (icon) { icon.setAttribute('data-lucide', 'panel-left-open'); lucide.createIcons(); }
+    function initSidebar() {
+        lucide.createIcons();
+        if (localStorage.getItem('sidebar-collapsed') === 'true') {
+            const sidebar = document.getElementById('sidebar');
+            const main = document.getElementById('main-content');
+            const icon = document.getElementById('toggle-icon');
+            if (sidebar) sidebar.classList.add('collapsed');
+            if (main) main.classList.add('sidebar-collapsed');
+            if (icon) { icon.setAttribute('data-lucide', 'panel-left-open'); lucide.createIcons(); }
+        }
     }
+    initSidebar();
 
-    function switchTab(tab) {
+    function switchTab(tab, btn) {
         document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         document.getElementById('tab-' + tab).classList.add('active');
-        event.target.classList.add('active');
+        btn.classList.add('active');
     }
 
     function togglePass(fieldId, btn) {
         const input = document.getElementById(fieldId);
         const icon = btn.querySelector('i');
-        if (input.type === 'password') {
-            input.type = 'text';
-            icon.setAttribute('data-lucide', 'eye-off');
-        } else {
-            input.type = 'password';
-            icon.setAttribute('data-lucide', 'eye');
-        }
+        if (input.type === 'password') { input.type = 'text'; icon.setAttribute('data-lucide', 'eye-off'); }
+        else { input.type = 'password'; icon.setAttribute('data-lucide', 'eye'); }
         lucide.createIcons();
     }
 </script>

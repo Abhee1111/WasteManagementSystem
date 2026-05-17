@@ -32,8 +32,8 @@
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <div class="sidebar-logo">
-                <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS">
-                <span class="sidebar-logo-text">WMS <span style="color:var(--warning)">Admin</span></span>
+                <img src="${pageContext.request.contextPath}/images/wms_logo.png" alt="WMS Logo" style="height:32px;width:auto;flex-shrink:0;">
+                <span class="sidebar-logo-text">WMS</span>
             </div>
             <button class="sidebar-toggle" onclick="toggleSidebar()">
                 <i data-lucide="panel-left-close" style="width:16px;height:16px;" id="toggle-icon"></i>
@@ -61,7 +61,7 @@
         </nav>
         <div class="sidebar-footer">
             <div class="sidebar-user">
-                <div class="user-avatar" style="background:linear-gradient(135deg,#f59e0b,#d97706);"><%= userInitial %></div>
+                <div class="user-avatar" style="background:linear-gradient(135deg, var(--primary), #84cc16); color:#0b1120; font-weight:800;"><%= userInitial %></div>
                 <div class="user-info">
                     <div class="user-name"><%= userName %></div>
                     <div class="user-role">Administrator</div>
@@ -92,7 +92,6 @@
                     Complaint status updated successfully!
                 </div>
             <% } %>
-
             <% if ("true".equals(request.getParameter("error"))) { %>
                 <div class="alert alert-error">
                     <i data-lucide="alert-circle" style="width:16px;height:16px;flex-shrink:0;"></i>
@@ -102,86 +101,104 @@
 
             <% if (c != null) { %>
 
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;">
+            <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start;margin-bottom:24px;">
 
-                <!-- Left: Details -->
-                <div class="section-card">
+                <!-- Complaint details -->
+                <div class="section-card" style="animation: cardFadeIn 0.5s ease both;">
                     <div class="section-header">
-                        <h2><%= c.getTitle() %></h2>
-                        <span class="<%= badgeClass %>"><%= status %></span>
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <div style="width:40px; height:40px; border-radius:10px; background:var(--error-muted); color:var(--error); display:flex; align-items:center; justify-content:center;">
+                                <i data-lucide="trash-2"></i>
+                            </div>
+                            <div>
+                                <h2 style="margin-bottom:2px;"><%= c.getTitle() %></h2>
+                                <div style="display:flex; align-items:center; gap:8px;">
+                                    <span class="<%= badgeClass %>"><%= status %></span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div class="section-body">
                         <table class="detail-table">
                             <tbody>
                                 <tr>
                                     <td class="dt-label">Complaint ID</td>
-                                    <td class="dt-value" style="color:var(--text-muted);">#<%= c.getComplaintId() %></td>
+                                    <td class="dt-value" style="color:var(--primary); font-weight:700; font-family:'Syne',sans-serif;">#<%= c.getComplaintId() %></td>
                                 </tr>
                                 <tr>
                                     <td class="dt-label">Submitted By</td>
-                                    <td class="dt-value"><%= c.getUserName() %></td>
+                                    <td class="dt-value">
+                                        <div style="display:flex; align-items:center; gap:8px;">
+                                            <div style="width:24px;height:24px;border-radius:50%;background:var(--primary);color:#0b1120;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;">
+                                                <%= c.getUserName() != null && !c.getUserName().isEmpty() ? String.valueOf(c.getUserName().charAt(0)).toUpperCase() : "U" %>
+                                            </div>
+                                            <span><%= c.getUserName() %></span>
+                                        </div>
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td class="dt-label">Description</td>
-                                    <td class="dt-value" style="line-height:1.7;"><%= c.getDescription() %></td>
+                                    <td class="dt-value" style="line-height:1.7; color:var(--text-main);"><%= c.getDescription() %></td>
                                 </tr>
                                 <tr>
                                     <td class="dt-label">Location</td>
-                                    <td class="dt-value"><%= c.getLocationName() %></td>
-                                </tr>
-                                <tr>
-                                    <td class="dt-label">Location Link</td>
                                     <td class="dt-value">
+                                        <div style="margin-bottom:8px;"><%= c.getLocationName() %></div>
                                         <% if (c.getLocationLink() != null && !c.getLocationLink().isEmpty()) { %>
-                                            <a href="<%= c.getLocationLink() %>" target="_blank" style="display:inline-flex;align-items:center;gap:5px;">
-                                                <i data-lucide="map-pin" style="width:14px;height:14px;"></i> View on Map
-                                            </a>
-                                        <% } else { %>
-                                            <span style="color:var(--text-subtle);">Not provided</span>
+                                        <a href="<%= c.getLocationLink() %>" target="_blank" class="btn-secondary" style="display:inline-flex;align-items:center;gap:8px; font-size:12px; padding:6px 12px;">
+                                            <i data-lucide="map" style="width:14px;height:14px;"></i> Open Geographic Data
+                                        </a>
                                         <% } %>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td class="dt-label">Submitted At</td>
-                                    <td class="dt-value" style="color:var(--text-muted);"><%= c.getSubmittedAt() %></td>
-                                </tr>
-                                <tr>
-                                    <td class="dt-label">Last Updated</td>
-                                    <td class="dt-value" style="color:var(--text-muted);"><%= c.getUpdatedAt() %></td>
+                                    <td class="dt-label">Timeline</td>
+                                    <td class="dt-value">
+                                        <div style="font-size:12px; margin-bottom:4px; color:var(--text-muted);">
+                                            <i data-lucide="calendar" style="width:12px;height:12px;"></i>
+                                            Submitted: <b><%= c.getSubmittedAt() %></b>
+                                        </div>
+                                        <div style="font-size:12px; color:var(--text-subtle);">
+                                            <i data-lucide="clock" style="width:12px;height:12px;"></i>
+                                            Last Update: <b><%= c.getUpdatedAt() %></b>
+                                        </div>
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
 
-                <!-- Right: Update Status -->
-                <div class="section-card">
+                <!-- Operation Control Panel -->
+                <div class="section-card" style="background:var(--surface-3); border-color:var(--primary-glow); animation: cardFadeIn 0.5s ease 0.1s both;">
                     <div class="section-header">
-                        <h2>Update Status</h2>
+                        <h2>Operation Control</h2>
+                        <div class="topbar-badge" style="background:rgba(163,230,53,0.1); color:var(--primary); font-size:10px;">ACTION REQUIRED</div>
                     </div>
                     <div class="section-body">
                         <form action="${pageContext.request.contextPath}/admin/complaintDetail" method="post">
                             <input type="hidden" name="complaintId" value="<%= c.getComplaintId() %>" />
 
                             <div class="form-group">
-                                <label for="status">New Status</label>
-                                <select id="status" name="status" class="form-control">
-                                    <option value="Pending" <%= "Pending".equals(status) ? "selected" : "" %>>⏳ Pending</option>
-                                    <option value="In Progress" <%= "In Progress".equals(status) ? "selected" : "" %>>🔄 In Progress</option>
-                                    <option value="Resolved" <%= "Resolved".equals(status) ? "selected" : "" %>>✅ Resolved</option>
+                                <label for="status" style="font-size:12px; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-subtle);">Update Operational Phase</label>
+                                <select id="status" name="status" class="form-control" style="background:var(--surface-2);">
+                                    <option value="Pending" <%= "Pending".equals(status) ? "selected" : "" %>>⏳ Pending Verification</option>
+                                    <option value="In Progress" <%= "In Progress".equals(status) ? "selected" : "" %>>🔄 Resource Dispatched</option>
+                                    <option value="Resolved" <%= "Resolved".equals(status) ? "selected" : "" %>>✅ Mission Accomplished</option>
                                 </select>
                             </div>
 
                             <div class="form-group">
-                                <label for="note">Note</label>
+                                <label for="note" style="font-size:12px; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-subtle);">Log Entry</label>
                                 <textarea id="note" name="note" class="form-control"
-                                          placeholder="Add a note about this status update..."
+                                          style="background:var(--surface-2); height:100px;"
+                                          placeholder="Document the current status update for the citizen..."
                                           required></textarea>
                             </div>
 
-                            <button type="submit" class="btn-primary" style="width:auto;padding:12px 28px;">
-                                <i data-lucide="save" style="width:15px;height:15px;"></i>
-                                Update Status
+                            <button type="submit" class="btn-primary" style="width:100%; padding:14px; border-radius:12px;">
+                                <i data-lucide="zap" style="width:16px;height:16px;"></i>
+                                Execute Phase Transition
                             </button>
                         </form>
                     </div>
@@ -189,10 +206,11 @@
 
             </div>
 
-            <!-- Update History -->
-            <div class="section-card" style="margin-top:0;">
+            <!-- Operation Logs / Update History -->
+            <div class="section-card" style="animation: cardFadeIn 0.5s ease 0.2s both;">
                 <div class="section-header">
-                    <h2>Update History</h2>
+                    <h2>Operation Logs</h2>
+                    <div style="font-size:12px; color:var(--text-muted);">Historical tracking data</div>
                 </div>
                 <%
                     List<Map<String, String>> updates = (List<Map<String, String>>) request.getAttribute("updates");
@@ -201,28 +219,43 @@
                 <div style="overflow-x:auto;">
                 <table>
                     <thead>
-                        <tr>
-                            <th>Note</th>
-                            <th>Updated By</th>
-                            <th>Updated At</th>
-                        </tr>
+                        <tr><th>Log Entry</th><th>Authorized By</th><th>Timestamp</th><th>Status</th></tr>
                     </thead>
                     <tbody>
-                        <% for (Map<String, String> update : updates) { %>
+                        <% for (Map<String, String> update : updates) {
+                            String updateStatus = update.get("status") != null ? update.get("status") : update.get("note");
+                            String logBadge = "badge ";
+                            if (updateStatus != null && updateStatus.contains("Pending")) logBadge += "badge-pending";
+                            else if (updateStatus != null && updateStatus.contains("Progress")) logBadge += "badge-inprogress";
+                            else logBadge += "badge-resolved";
+                        %>
                         <tr>
-                            <td><%= update.get("note") %></td>
+                            <td>
+                                <div style="font-weight:500;"><%= update.get("note") %></div>
+                            </td>
                             <td style="color:var(--text-muted);"><%= update.get("updatedBy") %></td>
                             <td style="color:var(--text-muted);font-size:13px;"><%= update.get("updatedAt") %></td>
+                            <td><span class="<%= logBadge %>"><%= update.get("status") != null ? update.get("status").toUpperCase() : status.toUpperCase() %></span></td>
                         </tr>
                         <% } %>
                     </tbody>
                 </table>
                 </div>
                 <% } else { %>
-                    <div class="table-empty">
-                        <i data-lucide="clock" style="width:32px;height:32px;color:var(--text-subtle);margin-bottom:8px;display:block;margin-left:auto;margin-right:auto;"></i>
-                        No updates yet for this complaint.
-                    </div>
+                <table>
+                    <thead>
+                        <tr><th>Log Entry</th><th>Authorized By</th><th>Timestamp</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="4" style="padding: 60px 20px; text-align: center; color: var(--text-subtle);">
+                                <i data-lucide="clock" style="width:36px; height:36px; margin-bottom:12px; opacity:0.15;display:block;margin-left:auto;margin-right:auto;"></i>
+                                <div style="font-size:14px; font-weight:500;">No operation logs yet</div>
+                                <p style="font-size:13px; margin-top:4px;">Status updates will be recorded here.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
                 <% } %>
             </div>
 
@@ -231,7 +264,6 @@
     </div>
 </div>
 <script>
-    lucide.createIcons();
     function toggleSidebar() {
         const sidebar = document.getElementById('sidebar');
         const main = document.getElementById('main-content');
@@ -242,12 +274,18 @@
         lucide.createIcons();
         localStorage.setItem('sidebar-collapsed', collapsed);
     }
-    if (localStorage.getItem('sidebar-collapsed') === 'true') {
-        document.getElementById('sidebar').classList.add('collapsed');
-        document.getElementById('main-content').classList.add('sidebar-collapsed');
-        const icon = document.getElementById('toggle-icon');
-        if (icon) { icon.setAttribute('data-lucide', 'panel-left-open'); lucide.createIcons(); }
+    function initSidebar() {
+        lucide.createIcons();
+        if (localStorage.getItem('sidebar-collapsed') === 'true') {
+            const sidebar = document.getElementById('sidebar');
+            const main = document.getElementById('main-content');
+            const icon = document.getElementById('toggle-icon');
+            if (sidebar) sidebar.classList.add('collapsed');
+            if (main) main.classList.add('sidebar-collapsed');
+            if (icon) { icon.setAttribute('data-lucide', 'panel-left-open'); lucide.createIcons(); }
+        }
     }
+    initSidebar();
 </script>
 </body>
 </html>
